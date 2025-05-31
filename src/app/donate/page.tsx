@@ -139,8 +139,8 @@ export default function DonatePage() {
                               <Button
                                 key={amount}
                                 type="button"
-                                variant="outline"
-                                className="rounded-md border-primary text-primary hover:bg-primary/10"
+                                variant="default" // Changed from "outline"
+                                className="rounded-md" // Simplified className
                                 onClick={() => {
                                   form.setValue("amount", amount, { shouldValidate: true });
                                 }}
@@ -309,3 +309,4 @@ export default function DonatePage() {
     </div>
   );
 }
+
