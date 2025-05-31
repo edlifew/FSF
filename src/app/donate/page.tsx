@@ -24,9 +24,9 @@ import { Heart, BookOpen, Users, ShieldCheck, DollarSign, Gift } from "lucide-re
 
 const donationSchema = z.object({
   amount: z.preprocess(
-    (val) => (val === "" ? undefined : Number(String(val).replace(/[^0-9.]/g, ""))),
-    z.number({ invalid_type_error: "Please enter a valid amount." }).min(1, { message: "Donation amount must be at least $1." })
-  ),
+    (val) => (val === "" || val === undefined || val === null || isNaN(Number(val)) ? undefined : Number(String(val).replace(/[^0-9.]/g, ""))),
+    z.number({ invalid_type_error: "Please enter a valid amount." }).min(1, { message: "Donation amount must be at least $1." }).optional().nullable()
+  ).transform(val => val ?? undefined), // Ensure undefined if null
   frequency: z.enum(["one-time", "monthly"], {
     required_error: "Please select a donation frequency.",
   }),
@@ -48,6 +48,7 @@ export default function DonatePage() {
   const form = useForm<DonationFormValues>({
     resolver: zodResolver(donationSchema),
     defaultValues: {
+      amount: undefined,
       frequency: "one-time",
       fullName: "",
       email: "",
@@ -62,9 +63,9 @@ export default function DonatePage() {
     toast({
       title: "Thank You!",
       description: "Your generous donation has been received. We appreciate your support.",
-      variant: "default", // Or 'success' if you have a variant
+      variant: "default", 
     });
-    form.reset(); // Reset form fields after submission
+    form.reset(); 
   }
 
   const impactItems = [
@@ -84,7 +85,7 @@ export default function DonatePage() {
       description: "Help families in need with essential supplies and support.",
     },
     {
-      icon: ShieldCheck, // Using ShieldCheck for disability support/protection
+      icon: ShieldCheck, 
       title: "Disability Support",
       description: "Empower individuals with disabilities through targeted programs.",
     },
@@ -139,8 +140,8 @@ export default function DonatePage() {
                               <Button
                                 key={amount}
                                 type="button"
-                                variant="default" // Changed from "outline"
-                                className="rounded-md" // Simplified className
+                                variant="default" 
+                                className="rounded-md" 
                                 onClick={() => {
                                   form.setValue("amount", amount, { shouldValidate: true });
                                 }}
@@ -155,8 +156,20 @@ export default function DonatePage() {
                                <Input 
                                  type="number" 
                                  placeholder="Enter custom amount" 
-                                 {...field} 
-                                 onChange={e => field.onChange(parseFloat(e.target.value) || '')}
+                                 // Explicitly manage value and onChange for controlled input behavior
+                                 value={field.value === undefined || field.value === null || isNaN(Number(field.value)) ? '' : String(field.value)}
+                                 onChange={e => {
+                                   const val = e.target.value;
+                                   if (val === '') {
+                                     field.onChange(undefined); // Pass undefined to RHF and Zod
+                                   } else {
+                                     const num = parseFloat(val);
+                                     field.onChange(isNaN(num) ? undefined : num); // Pass number or undefined
+                                   }
+                                 }}
+                                 onBlur={field.onBlur}
+                                 name={field.name}
+                                 ref={field.ref}
                                  className="pl-10 text-base"
                                />
                             </div>
@@ -309,4 +322,3 @@ export default function DonatePage() {
     </div>
   );
 }
-
