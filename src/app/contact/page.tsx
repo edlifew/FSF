@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 import Image from "next/image";
-import dynamic from "next/dynamic";
+// Removed dynamic import for LeafletMap
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -20,12 +20,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Mail, Phone, MapPin, Send, Facebook, Twitter, Linkedin, Instagram } from "lucide-react";
-// Removed useState and useEffect
-
-const LeafletMap = dynamic(() => import('@/components/contact/map'), {
-  ssr: false,
-  loading: () => <div style={{ height: '400px', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'hsl(var(--muted))', borderRadius: '0.5rem' }}>Loading map...</div>
-});
 
 const contactFormSchema = z.object({
   fullName: z.string().min(2, {
@@ -47,7 +41,7 @@ type ContactFormValues = z.infer<typeof contactFormSchema>;
 const fsfAddress = "E. 161, Rue des Echis, non loin de la Télévision, Togo";
 const fsfEmail = "info@fredericsabafoundation.example.org";
 const fsfPhone = "+228 90 00 00 00"; // Example Togo phone number
-const mapPosition: [number, number] = [6.1764, 1.2221]; // Approximate coordinates for Lomé, near TVT area
+// Removed mapPosition constant
 
 const socialLinks = [
   { href: 'https://facebook.com/fredericsabafoundation', icon: Facebook, label: 'Facebook' },
@@ -59,7 +53,6 @@ const socialLinks = [
 
 export default function ContactPage() {
   const { toast } = useToast();
-  // Removed isClient state and useEffect
 
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
@@ -236,8 +229,12 @@ export default function ContactPage() {
                 <CardTitle className="text-xl font-headline text-primary">Our Location</CardTitle>
               </CardHeader>
               <CardContent className="p-0">
-                {/* Directly render LeafletMap; dynamic import handles loading state and client-side rendering */}
-                <LeafletMap key={JSON.stringify(mapPosition)} position={mapPosition} address={fsfAddress} />
+                <div 
+                  className="h-[400px] w-full flex items-center justify-center bg-muted rounded-md"
+                  aria-label="Map placeholder"
+                >
+                  <p className="text-muted-foreground">Map will be displayed here.</p>
+                </div>
               </CardContent>
             </Card>
           </div>
