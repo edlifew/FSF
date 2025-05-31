@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import type { FC } from 'react';
 import { Facebook, Twitter, Linkedin, Instagram, Mail, Phone, MapPin } from 'lucide-react';
-import FsfLogo from '@/components/icons/fsf-logo'; // Assuming you want the logo in footer too
+import FsfLogo from '@/components/icons/fsf-logo';
 import { Separator } from '@/components/ui/separator';
 
 const quickLinks = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About Us' },
-  { href: '/projects', label: 'Projects' },
+  { href: '/projects', label: 'Initiatives' },
   { href: '/news', label: 'News & Events' },
   { href: '/donate', label: 'Make a Donation' },
   { href: '/volunteer', label: 'Volunteer' },
@@ -27,11 +27,11 @@ const Footer: FC = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
           <div className="space-y-4">
-            <Link href="/" aria-label="FSF Home">
+            <Link href="/" aria-label="Frédéric Saba Foundation Home">
               <FsfLogo className="h-10 w-auto text-primary-foreground" />
             </Link>
             <p className="text-sm text-primary-foreground/80">
-              Dedicated to promoting computer user freedom.
+              Supporting educational & humanitarian initiatives for a better future.
             </p>
           </div>
 
@@ -56,18 +56,18 @@ const Footer: FC = () => {
             <address className="space-y-2 text-sm not-italic text-primary-foreground/90">
               <p className="flex items-start">
                 <MapPin size={16} className="mr-2 mt-1 shrink-0 text-accent" />
-                123 FSF Street, Freedom City, USA 12345
+                123 Foundation Rd, Hope City, Global 12345
               </p>
               <p className="flex items-center">
                 <Mail size={16} className="mr-2 shrink-0 text-accent" />
-                <a href="mailto:info@fsf.example.org" className="hover:text-accent transition-colors">
-                  info@fsf.example.org
+                <a href="mailto:info@fredericsabafoundation.example.org" className="hover:text-accent transition-colors">
+                  info@fredericsabafoundation.example.org
                 </a>
               </p>
               <p className="flex items-center">
                 <Phone size={16} className="mr-2 shrink-0 text-accent" />
-                <a href="tel:+15551234567" className="hover:text-accent transition-colors">
-                  +1 (555) 123-4567
+                <a href="tel:+15559876543" className="hover:text-accent transition-colors">
+                  +1 (555) 987-6543
                 </a>
               </p>
             </address>
@@ -95,7 +95,7 @@ const Footer: FC = () => {
         <Separator className="bg-primary-foreground/20 my-8" />
 
         <div className="text-center text-sm text-primary-foreground/80 space-y-2 md:space-y-0 md:flex md:justify-between">
-          <p>&copy; {new Date().getFullYear()} FSF. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Frédéric Saba Foundation. All rights reserved.</p>
           <div className="space-x-4">
             <Link href="/legal" className="hover:text-accent transition-colors">
               Legal Mentions

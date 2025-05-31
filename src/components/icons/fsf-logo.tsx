@@ -4,7 +4,7 @@ const FsfLogo: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 100 30" // Adjusted viewBox for better aspect ratio
-    aria-label="FSF Logo"
+    aria-label="Frédéric Saba Foundation Logo"
     height="30" // Default height, can be overridden by props
     {...props}
   >

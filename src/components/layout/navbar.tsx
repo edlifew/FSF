@@ -18,7 +18,7 @@ import { cn } from '@/lib/utils';
 const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About Us' },
-  { href: '/projects', label: 'Projects' },
+  { href: '/projects', label: 'Initiatives' },
   { href: '/news', label: 'News & Events' },
   { href: '/volunteer', label: 'Volunteer' },
   { href: '/contact', label: 'Contact' },
@@ -32,7 +32,7 @@ const Navbar: FC = () => {
     <header className="fixed top-0 left-0 right-0 z-50 bg-primary text-primary-foreground shadow-md">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20">
-          <Link href="/" className="flex items-center" aria-label="FSF Home">
+          <Link href="/" className="flex items-center" aria-label="Frédéric Saba Foundation Home">
             <FsfLogo className="h-8 w-auto text-primary-foreground" />
           </Link>
 
@@ -80,7 +80,7 @@ const Navbar: FC = () => {
               </SheetTrigger>
               <SheetContent side="right" className="w-[280px] bg-primary text-primary-foreground p-6 flex flex-col">
                 <div className="flex justify-between items-center mb-6">
-                   <Link href="/" className="flex items-center" onClick={() => setIsMobileMenuOpen(false)}>
+                   <Link href="/" className="flex items-center" onClick={() => setIsMobileMenuOpen(false)} aria-label="Frédéric Saba Foundation Home">
                      <FsfLogo className="h-8 w-auto text-primary-foreground" />
                    </Link>
                   <SheetClose asChild>

@@ -6,8 +6,8 @@ import Footer from '@/components/layout/footer';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'FSF BarFoot',
-  description: 'FSF Website with Responsive Navigation and Footer',
+  title: 'Frédéric Saba Foundation',
+  description: 'Frédéric Saba Foundation - Supporting educational and humanitarian initiatives for children, the sick, families in need, and people with disabilities.',
 };
 
 export default function RootLayout({
