@@ -58,6 +58,30 @@ export const newsAndEventsData: NewsOrEventItem[] = [
     author: 'Jane Doe, Program Director',
   },
   {
+    slug: 'faith-based-teaching-prayer',
+    type: 'news',
+    title: 'FSF Introduces Faith-Based Teachings and Prayer Sessions',
+    date: '2024-09-05',
+    category: 'Spiritual Support',
+    shortSummary: 'The foundation now offers faith-based teachings and communal prayer sessions to provide spiritual support and guidance.',
+    fullContent: 'Recognizing the importance of spiritual well-being, the Frédéric Saba Foundation has launched a new initiative offering faith-based teachings and regular prayer sessions. These gatherings aim to provide comfort, hope, and a sense of community for individuals seeking spiritual nourishment. The sessions are inclusive and designed to foster an environment of peace and reflection, complementing our existing humanitarian and educational programs. We believe that nurturing the spirit is an integral part of holistic support.',
+    image: 'https://placehold.co/600x400.png',
+    imageHint: 'prayer group community',
+    author: 'FSF Spiritual Outreach Team',
+  },
+  {
+    slug: 'disability-job-training',
+    type: 'news',
+    title: 'New Job Training Program Empowers Individuals with Disabilities',
+    date: '2024-08-20',
+    category: 'Disability Support',
+    shortSummary: 'FSF launches a vocational training program tailored to equip individuals with disabilities with valuable job skills for economic independence.',
+    fullContent: 'As part of our commitment to disability inclusion, the Frédéric Saba Foundation is excited to announce a new job training program specifically designed for individuals with disabilities. This program offers tailored vocational training in various fields, focusing on in-demand skills and creating pathways to sustainable employment. We are partnering with local businesses to ensure job placement opportunities and provide ongoing support. Our goal is to empower participants, enhance their economic independence, and promote a more inclusive workforce.',
+    image: 'https://placehold.co/600x400.png',
+    imageHint: 'person wheelchair working',
+    author: 'FSF Empowerment Team',
+  },
+  {
     slug: 'annual-charity-gala-2024',
     type: 'event',
     title: 'FSF Annual Charity Gala 2024',
@@ -94,3 +118,4 @@ export function getNewsArticleBySlug(slug: string): NewsArticle | undefined {
 export function getEventBySlug(slug: string): EventItem | undefined {
   return newsAndEventsData.find(item => item.type === 'event' && item.slug === slug) as EventItem | undefined;
 }
+
