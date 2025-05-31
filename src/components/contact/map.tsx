@@ -1,7 +1,7 @@
 
 "use client";
 
-import React from 'react'; // Removed useState, useEffect
+import React, { memo } from 'react'; // Import memo
 import 'leaflet/dist/leaflet.css';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import type { LatLngExpression } from 'leaflet';
@@ -28,10 +28,9 @@ interface LeafletMapProps {
   address: string;
 }
 
-// Removed React.memo and internal isClient state.
-// Relying on next/dynamic with ssr:false in the parent component.
-const LeafletMap: React.FC<LeafletMapProps> = ({ position, address }) => {
-  // This component will only be rendered on the client due to the dynamic import settings.
+// Internal component name for clarity with memo
+const LeafletMapInternal: React.FC<LeafletMapProps> = ({ position, address }) => {
+  // This component will only be rendered on the client due to the dynamic import settings in its parent.
   return (
     <MapContainer
       center={position}
@@ -52,6 +51,10 @@ const LeafletMap: React.FC<LeafletMapProps> = ({ position, address }) => {
   );
 };
 
-LeafletMap.displayName = 'LeafletMap';
+LeafletMapInternal.displayName = 'LeafletMapInternal';
+
+// Export the memoized component
+const LeafletMap = memo(LeafletMapInternal);
+LeafletMap.displayName = 'LeafletMap'; // Set display name for the memoized component too
 
 export default LeafletMap;
