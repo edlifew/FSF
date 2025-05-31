@@ -20,7 +20,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Mail, Phone, MapPin, Send, Facebook, Twitter, Linkedin, Instagram } from "lucide-react";
-import { useState, useEffect } from "react"; // Added useState and useEffect
+// Removed useState and useEffect
 
 const LeafletMap = dynamic(() => import('@/components/contact/map'), {
   ssr: false,
@@ -59,11 +59,7 @@ const socialLinks = [
 
 export default function ContactPage() {
   const { toast } = useToast();
-  const [isClient, setIsClient] = useState(false); // State to track client-side mount
-
-  useEffect(() => {
-    setIsClient(true); // Set to true once component mounts on client
-  }, []);
+  // Removed isClient state and useEffect
 
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
@@ -240,11 +236,8 @@ export default function ContactPage() {
                 <CardTitle className="text-xl font-headline text-primary">Our Location</CardTitle>
               </CardHeader>
               <CardContent className="p-0">
-                {isClient ? (
-                  <LeafletMap position={mapPosition} address={fsfAddress} />
-                ) : (
-                  <div style={{ height: '400px', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'hsl(var(--muted))', borderRadius: '0.5rem' }}>Loading map...</div>
-                )}
+                {/* Directly render LeafletMap; dynamic import handles loading state and client-side rendering */}
+                <LeafletMap position={mapPosition} address={fsfAddress} />
               </CardContent>
             </Card>
           </div>
