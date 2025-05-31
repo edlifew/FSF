@@ -1,17 +1,18 @@
 
 "use client";
 
-import React, { memo, useEffect, useRef } from 'react';
+import React, { memo } from 'react';
 import 'leaflet/dist/leaflet.css';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
-import type { LatLngExpression, Map as LeafletMapType } from 'leaflet';
+import type { LatLngExpression } from 'leaflet';
 import L from 'leaflet';
 
 // Robust icon fix (ensure this runs only once per window session)
 if (typeof window !== 'undefined') {
   if (!(window as any).__LEAFLET_ICON_FIX_APPLIED__) {
+    // Check if _getIconUrl exists before deleting to prevent errors if already deleted
     if (L.Icon.Default.prototype._getIconUrl) {
-      delete (L.Icon.Default.prototype as any)._getIconUrl;
+        delete (L.Icon.Default.prototype as any)._getIconUrl;
     }
     L.Icon.Default.mergeOptions({
       iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
@@ -28,33 +29,14 @@ interface LeafletMapProps {
 }
 
 const LeafletMapInternal: React.FC<LeafletMapProps> = ({ position, address }) => {
-  const mapRef = useRef<LeafletMapType | null>(null);
-
-  // Effect for explicit cleanup
-  useEffect(() => {
-    // The return function from useEffect is the cleanup function
-    return () => {
-      if (mapRef.current) {
-        // Check if the map instance exists and its DOM container is still part of the document
-        // This check helps prevent errors if HMR removes the DOM element before cleanup
-        if (mapRef.current.getContainer() && document.body.contains(mapRef.current.getContainer())) {
-           mapRef.current.remove();
-        }
-        mapRef.current = null; // Clear the ref
-      }
-    };
-  }, []); // Empty dependency array ensures this runs once on mount and cleans up on unmount
-
   // This component will only be rendered on the client due to the dynamic import settings in its parent.
+  // We rely on react-leaflet's MapContainer to handle its own lifecycle.
   return (
     <MapContainer
       center={position}
       zoom={15}
       scrollWheelZoom={false}
       style={{ height: '400px', width: '100%', borderRadius: '0.5rem', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)' }}
-      whenCreated={mapInstance => {
-        mapRef.current = mapInstance;
-      }}
       placeholder={<div style={{height: '400px', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'hsl(var(--muted))'}}>Initializing map...</div>}
     >
       <TileLayer
@@ -70,7 +52,7 @@ const LeafletMapInternal: React.FC<LeafletMapProps> = ({ position, address }) =>
 
 LeafletMapInternal.displayName = 'LeafletMapInternal';
 
-// Export the memoized component
+// Export the memoized component to prevent re-renders if props haven't changed.
 const LeafletMap = memo(LeafletMapInternal);
 LeafletMap.displayName = 'LeafletMap'; 
 
