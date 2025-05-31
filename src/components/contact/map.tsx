@@ -1,10 +1,10 @@
 
 "use client";
 
-import React, { memo, useEffect, useRef } from 'react'; // Import useEffect and useRef
+import React, { memo, useEffect, useRef } from 'react';
 import 'leaflet/dist/leaflet.css';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
-import type { LatLngExpression, Map as LeafletMapType } from 'leaflet'; // Import Map type
+import type { LatLngExpression, Map as LeafletMapType } from 'leaflet';
 import L from 'leaflet';
 
 // Robust icon fix (ensure this runs only once per window session)
@@ -45,6 +45,7 @@ const LeafletMapInternal: React.FC<LeafletMapProps> = ({ position, address }) =>
     };
   }, []); // Empty dependency array ensures this runs once on mount and cleans up on unmount
 
+  // This component will only be rendered on the client due to the dynamic import settings in its parent.
   return (
     <MapContainer
       center={position}
@@ -54,6 +55,7 @@ const LeafletMapInternal: React.FC<LeafletMapProps> = ({ position, address }) =>
       whenCreated={mapInstance => {
         mapRef.current = mapInstance;
       }}
+      placeholder={<div style={{height: '400px', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'hsl(var(--muted))'}}>Initializing map...</div>}
     >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
