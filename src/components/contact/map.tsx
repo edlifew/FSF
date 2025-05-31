@@ -1,7 +1,7 @@
 
 "use client";
 
-import React from 'react'; // Import React for React.memo
+import React, { useState, useEffect } from 'react'; // Import React for React.memo
 import 'leaflet/dist/leaflet.css';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import type { LatLngExpression } from 'leaflet';
@@ -29,6 +29,32 @@ interface LeafletMapProps {
 }
 
 const LeafletMap: React.FC<LeafletMapProps> = React.memo(({ position, address }) => {
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  if (!isClient) {
+    // Return a placeholder or null to prevent MapContainer from rendering prematurely
+    // This matches the styling of the dynamic import loading placeholder
+    return (
+      <div 
+        style={{ 
+          height: '400px', 
+          width: '100%', 
+          display: 'flex', 
+          alignItems: 'center', 
+          justifyContent: 'center', 
+          backgroundColor: 'hsl(var(--muted))', 
+          borderRadius: '0.5rem' 
+        }}
+      >
+        Initializing map...
+      </div>
+    );
+  }
+
   return (
     <MapContainer
       center={position}
