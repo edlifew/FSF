@@ -1,26 +1,26 @@
 
 "use client";
 
-import React, { useState, useEffect } from 'react'; // Import React for React.memo
+import React from 'react'; // Removed useState, useEffect
 import 'leaflet/dist/leaflet.css';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import type { LatLngExpression } from 'leaflet';
 import L from 'leaflet';
 
-// Ensure this fix runs only once per client session
-let leafletIconFixed = false;
-if (typeof window !== 'undefined' && !leafletIconFixed) {
-  // Fix for default Leaflet marker icon issue with Webpack
-  // This can occur if the prototype is modified multiple times
-  if (L.Icon.Default.prototype._getIconUrl) {
-    delete (L.Icon.Default.prototype as any)._getIconUrl;
+// Robust icon fix (ensure this runs only once per window session)
+if (typeof window !== 'undefined') {
+  // Check if the fix has already been applied in this window session
+  if (!(window as any).__LEAFLET_ICON_FIX_APPLIED__) {
+    if (L.Icon.Default.prototype._getIconUrl) {
+      delete (L.Icon.Default.prototype as any)._getIconUrl;
+    }
+    L.Icon.Default.mergeOptions({
+      iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
+      iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+      shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+    });
+    (window as any).__LEAFLET_ICON_FIX_APPLIED__ = true;
   }
-  L.Icon.Default.mergeOptions({
-    iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
-    iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
-    shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
-  });
-  leafletIconFixed = true;
 }
 
 interface LeafletMapProps {
@@ -28,33 +28,10 @@ interface LeafletMapProps {
   address: string;
 }
 
-const LeafletMap: React.FC<LeafletMapProps> = React.memo(({ position, address }) => {
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
-  if (!isClient) {
-    // Return a placeholder or null to prevent MapContainer from rendering prematurely
-    // This matches the styling of the dynamic import loading placeholder
-    return (
-      <div 
-        style={{ 
-          height: '400px', 
-          width: '100%', 
-          display: 'flex', 
-          alignItems: 'center', 
-          justifyContent: 'center', 
-          backgroundColor: 'hsl(var(--muted))', 
-          borderRadius: '0.5rem' 
-        }}
-      >
-        Initializing map...
-      </div>
-    );
-  }
-
+// Removed React.memo and internal isClient state.
+// Relying on next/dynamic with ssr:false in the parent component.
+const LeafletMap: React.FC<LeafletMapProps> = ({ position, address }) => {
+  // This component will only be rendered on the client due to the dynamic import settings.
   return (
     <MapContainer
       center={position}
@@ -73,8 +50,8 @@ const LeafletMap: React.FC<LeafletMapProps> = React.memo(({ position, address })
       </Marker>
     </MapContainer>
   );
-});
+};
 
-LeafletMap.displayName = 'LeafletMap'; // Good practice for components wrapped with React.memo
+LeafletMap.displayName = 'LeafletMap';
 
 export default LeafletMap;
