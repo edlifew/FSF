@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarDays, Users, HeartHandshake } from "lucide-react";
+import { CalendarDays, Users, HeartHandshake, ExternalLink } from "lucide-react";
 
 export default function Home() {
   const featuredInitiatives = [
@@ -134,12 +134,12 @@ export default function Home() {
                 <strong>Date:</strong> December 5, 2024
               </p>
               <p className="text-md text-primary-foreground/80">
-                Join us for an evening of inspiration and support as we celebrate our achievements and raise funds for future projects. More details to follow soon!
+                Join us for an evening of inspiration and support as we celebrate our achievements and raise funds for future projects.
               </p>
             </div>
             <div className="flex-shrink-0 mt-6 md:mt-0">
               <Button asChild variant="secondary" size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 rounded-md">
-                 <Link href="/news">Event Details</Link>
+                 <Link href="/events/annual-charity-gala-2024">Event Details <ExternalLink size={16} className="ml-1"/></Link>
               </Button>
             </div>
           </div>
