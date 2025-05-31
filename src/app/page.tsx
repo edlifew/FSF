@@ -1,97 +1,152 @@
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import Image from "next/image";
 import Link from "next/link";
+import { CalendarDays, Users, HeartHandshake } from "lucide-react";
 
 export default function Home() {
+  const featuredProjects = [
+    {
+      title: "Education for All",
+      description: "Providing access to quality education and learning resources for underprivileged children worldwide.",
+      image: "https://placehold.co/600x400.png",
+      hint: "children classroom",
+      link: "/projects/education",
+    },
+    {
+      title: "Health & Wellbeing Support",
+      description: "Offering medical assistance, healthcare access, and support to the sick and their families.",
+      image: "https://placehold.co/600x400.png",
+      hint: "medical care",
+      link: "/projects/health",
+    },
+    {
+      title: "Empowering Communities",
+      description: "Supporting families in need and individuals with disabilities through various programs for a better quality of life.",
+      image: "https://placehold.co/600x400.png",
+      hint: "community support",
+      link: "/projects/community",
+    },
+  ];
+
   return (
-    <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
-      <section className="text-center py-12 bg-card rounded-lg shadow-lg">
-        <h1 className="text-4xl sm:text-5xl font-headline font-bold mb-6 text-primary">
-          Welcome to the Frédéric Saba Foundation
-        </h1>
-        <p className="text-lg sm:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-          Dedicated to supporting educational and humanitarian initiatives for children, the sick, families in need, and people with disabilities. Join us in making a difference.
-        </p>
-        <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 rounded-md">
-          <Link href="/donate">Make a Donation</Link>
-        </Button>
+    <div className="flex flex-col">
+      {/* Hero Section */}
+      <section className="relative h-[calc(100vh-4rem)] sm:h-[calc(100vh-5rem)] min-h-[500px] sm:min-h-[600px] flex items-center justify-center text-center text-white">
+        <Image
+          src="https://placehold.co/1920x1080.png"
+          alt="Humanitarian support showing diverse group of people"
+          data-ai-hint="humanitarian support diverse people"
+          fill
+          priority
+          className="object-cover object-center brightness-50"
+        />
+        <div className="relative z-10 p-6 max-w-3xl mx-auto">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-headline font-bold mb-4">
+            Supporting Educational and Humanitarian Initiatives
+          </h1>
+          <p className="text-lg sm:text-xl mb-8">
+            The Frédéric Saba Foundation is dedicated to empowering children, the sick, families in need, and people with disabilities through educational and humanitarian support.
+          </p>
+          <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 rounded-md px-8 py-3 text-lg">
+            <Link href="/donate">Donate Now</Link>
+          </Button>
+        </div>
       </section>
 
-      <section>
-        <h2 className="text-3xl font-headline font-semibold mb-8 text-center text-primary/90">Our Mission</h2>
-        <div className="grid md:grid-cols-2 gap-8 items-center">
-          <div>
-            <Image
-              src="https://placehold.co/600x400.png"
-              alt="Children learning with support"
-              data-ai-hint="children education"
-              width={600}
-              height={400}
-              className="rounded-lg shadow-md object-cover w-full"
-            />
-          </div>
-          <div className="space-y-4 text-foreground/90">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16 sm:space-y-24">
+        {/* About FSF Section */}
+        <section className="text-center max-w-3xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-headline font-semibold mb-6 text-primary">
+            About the Frédéric Saba Foundation
+          </h2>
+          <div className="space-y-4 text-foreground/90 text-left sm:text-center text-md sm:text-lg">
             <p>
               The Frédéric Saba Foundation (FSF) is a nonprofit organization with a worldwide mission to support educational and humanitarian initiatives.
             </p>
             <p>
-              We focus on providing aid and opportunities to children, the sick, families in need, and people with disabilities, empowering them to build better futures.
+              We focus on providing aid and opportunities to children, the sick, families in need, and people with disabilities, empowering them to build better futures and fostering a global community of compassion and support.
             </p>
-            <Button asChild variant="outline" className="border-primary text-primary hover:bg-primary/10 rounded-md">
-              <Link href="/about">Learn More About Us</Link>
-            </Button>
           </div>
-        </div>
-      </section>
-
-      <section className="bg-secondary/50 p-8 rounded-lg shadow-lg">
-        <h2 className="text-3xl font-headline font-semibold mb-8 text-center text-primary/90">Key Initiatives</h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[
-            { title: "Education for All", description: "Providing access to quality education for underprivileged children.", image: "https://placehold.co/400x300.png", hint: "children classroom" },
-            { title: "Health & Wellbeing Support", description: "Offering medical assistance and support to the sick and their families.", image: "https://placehold.co/400x300.png", hint: "medical care" },
-            { title: "Empowering Communities", description: "Supporting families in need and individuals with disabilities through various programs.", image: "https://placehold.co/400x300.png", hint: "community support" },
-          ].map((project) => (
-            <Card key={project.title} className="flex flex-col">
-              <CardHeader>
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  data-ai-hint={project.hint}
-                  width={400}
-                  height={300}
-                  className="rounded-t-lg object-cover w-full aspect-[4/3]"
-                />
-              </CardHeader>
-              <CardContent className="flex-grow">
-                <CardTitle className="text-xl font-headline text-primary">{project.title}</CardTitle>
-                <CardDescription className="mt-2 text-foreground/80">{project.description}</CardDescription>
-              </CardContent>
-              <CardFooter>
-                <Button asChild variant="link" className="text-accent p-0 h-auto hover:text-accent/80 rounded-md">
-                  <Link href="/projects">View Initiative &rarr;</Link>
-                </Button>
-              </CardFooter>
-            </Card>
-          ))}
-        </div>
-      </section>
-
-      <section className="text-center py-12">
-        <h2 className="text-3xl font-headline font-semibold mb-6 text-primary/90">Get Involved</h2>
-        <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto">
-          There are many ways you can contribute to our cause. Volunteer your time, make a donation, or help us spread the word about our initiatives!
-        </p>
-        <div className="flex flex-wrap justify-center gap-4">
-          <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-md">
-            <Link href="/volunteer">Volunteer</Link>
+          <Button asChild variant="outline" className="mt-8 border-primary text-primary hover:bg-primary/10 hover:text-primary rounded-md px-6 py-2.5">
+            <Link href="/about">Learn More About Us</Link>
           </Button>
-          <Button asChild size="lg" variant="outline" className="border-accent text-accent hover:bg-accent/10 rounded-md">
-            <Link href="/contact">Contact Us</Link>
+        </section>
+
+        {/* Featured Projects Section */}
+        <section>
+          <h2 className="text-3xl sm:text-4xl font-headline font-semibold mb-10 text-center text-primary">
+            Our Featured Initiatives
+          </h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {featuredProjects.map((project) => (
+              <Card key={project.title} className="flex flex-col bg-card shadow-lg rounded-lg overflow-hidden transition-all hover:shadow-xl">
+                <CardHeader className="p-0">
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    data-ai-hint={project.hint}
+                    width={600}
+                    height={400}
+                    className="object-cover w-full aspect-video"
+                  />
+                </CardHeader>
+                <CardContent className="flex-grow p-6">
+                  <CardTitle className="text-2xl font-headline text-primary mb-2">{project.title}</CardTitle>
+                  <CardDescription className="text-foreground/80 leading-relaxed">{project.description}</CardDescription>
+                </CardContent>
+                <CardFooter className="p-6 pt-0">
+                  <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-md w-full sm:w-auto">
+                    <Link href={project.link}>View More</Link>
+                  </Button>
+                </CardFooter>
+              </Card>
+            ))}
+          </div>
+        </section>
+
+        {/* Volunteer Call-to-Action Section */}
+        <section className="bg-secondary/30 p-8 sm:p-12 rounded-lg shadow-md text-center">
+          <HeartHandshake className="mx-auto h-16 w-16 text-accent mb-6" />
+          <h2 className="text-3xl sm:text-4xl font-headline font-semibold mb-6 text-primary">
+            Become a Volunteer
+          </h2>
+          <p className="text-lg text-foreground/90 mb-8 max-w-2xl mx-auto">
+            Make a difference in the lives of those we support. Join our dedicated team of volunteers and contribute your skills and passion to our cause.
+          </p>
+          <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 rounded-md px-8 py-3 text-lg">
+            <Link href="/volunteer">Join Our Team</Link>
           </Button>
-        </div>
-      </section>
+        </section>
+
+        {/* Upcoming Events Banner Section */}
+        <section className="bg-primary text-primary-foreground p-8 sm:p-12 rounded-lg shadow-lg">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="flex-shrink-0">
+              <CalendarDays className="h-16 w-16 sm:h-20 sm:w-20 text-accent" />
+            </div>
+            <div className="flex-grow text-center md:text-left">
+              <h2 className="text-2xl sm:text-3xl font-headline font-semibold mb-3">
+                Upcoming Event: FSF Annual Charity Gala
+              </h2>
+              <p className="text-lg text-primary-foreground/90 mb-1">
+                <strong>Date:</strong> December 5, 2024
+              </p>
+              <p className="text-md text-primary-foreground/80">
+                Join us for an evening of inspiration and support as we celebrate our achievements and raise funds for future projects. More details to follow soon!
+              </p>
+            </div>
+            <div className="flex-shrink-0 mt-6 md:mt-0">
+              <Button asChild variant="secondary" size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 rounded-md">
+                 <Link href="/news">Event Details</Link>
+              </Button>
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }
+
+    
