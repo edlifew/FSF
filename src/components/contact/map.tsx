@@ -10,10 +10,6 @@ import L from 'leaflet';
 // Robust icon fix (ensure this runs only once per window session)
 if (typeof window !== 'undefined') {
   if (!(window as any).__LEAFLET_ICON_FIX_APPLIED__) {
-    // Check if _getIconUrl exists before deleting to prevent errors if already deleted
-    if (L.Icon.Default.prototype._getIconUrl) {
-        delete (L.Icon.Default.prototype as any)._getIconUrl;
-    }
     L.Icon.Default.mergeOptions({
       iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
       iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
@@ -29,10 +25,10 @@ interface LeafletMapProps {
 }
 
 const LeafletMapInternal: React.FC<LeafletMapProps> = ({ position, address }) => {
-  // This component will only be rendered on the client due to the dynamic import settings in its parent.
   // We rely on react-leaflet's MapContainer to handle its own lifecycle.
   return (
     <MapContainer
+      // Removed key={JSON.stringify(position)} from here
       center={position}
       zoom={15}
       scrollWheelZoom={false}

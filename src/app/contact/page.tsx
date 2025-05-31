@@ -237,7 +237,7 @@ export default function ContactPage() {
               </CardHeader>
               <CardContent className="p-0">
                 {/* Directly render LeafletMap; dynamic import handles loading state and client-side rendering */}
-                <LeafletMap position={mapPosition} address={fsfAddress} />
+                <LeafletMap key={JSON.stringify(mapPosition)} position={mapPosition} address={fsfAddress} />
               </CardContent>
             </Card>
           </div>
