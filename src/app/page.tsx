@@ -6,27 +6,27 @@ import Link from "next/link";
 import { CalendarDays, Users, HeartHandshake } from "lucide-react";
 
 export default function Home() {
-  const featuredProjects = [
+  const featuredInitiatives = [
     {
       title: "Education for All",
       description: "Providing access to quality education and learning resources for underprivileged children worldwide.",
       image: "https://placehold.co/600x400.png",
       hint: "children classroom",
-      link: "/projects/education",
+      link: "/initiatives/education-for-all",
     },
     {
       title: "Health & Wellbeing Support",
       description: "Offering medical assistance, healthcare access, and support to the sick and their families.",
       image: "https://placehold.co/600x400.png",
       hint: "medical care",
-      link: "/projects/health",
+      link: "/initiatives/health-and-wellbeing",
     },
     {
       title: "Empowering Communities",
       description: "Supporting families in need and individuals with disabilities through various programs for a better quality of life.",
       image: "https://placehold.co/600x400.png",
       hint: "community support",
-      link: "/projects/community",
+      link: "/initiatives/empowering-communities",
     },
   ];
 
@@ -74,31 +74,31 @@ export default function Home() {
           </Button>
         </section>
 
-        {/* Featured Projects Section */}
+        {/* Featured Initiatives Section */}
         <section>
           <h2 className="text-3xl sm:text-4xl font-headline font-semibold mb-10 text-center text-primary">
             Our Featured Initiatives
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {featuredProjects.map((project) => (
-              <Card key={project.title} className="flex flex-col bg-card shadow-lg rounded-lg overflow-hidden transition-all hover:shadow-xl">
+            {featuredInitiatives.map((initiative) => (
+              <Card key={initiative.title} className="flex flex-col bg-card shadow-lg rounded-lg overflow-hidden transition-all hover:shadow-xl">
                 <CardHeader className="p-0">
                   <Image
-                    src={project.image}
-                    alt={project.title}
-                    data-ai-hint={project.hint}
+                    src={initiative.image}
+                    alt={initiative.title}
+                    data-ai-hint={initiative.hint}
                     width={600}
                     height={400}
                     className="object-cover w-full aspect-video"
                   />
                 </CardHeader>
                 <CardContent className="flex-grow p-6">
-                  <CardTitle className="text-2xl font-headline text-primary mb-2">{project.title}</CardTitle>
-                  <CardDescription className="text-foreground/80 leading-relaxed">{project.description}</CardDescription>
+                  <CardTitle className="text-2xl font-headline text-primary mb-2">{initiative.title}</CardTitle>
+                  <CardDescription className="text-foreground/80 leading-relaxed">{initiative.description}</CardDescription>
                 </CardContent>
                 <CardFooter className="p-6 pt-0">
                   <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-md w-full sm:w-auto">
-                    <Link href={project.link}>View More</Link>
+                    <Link href={initiative.link}>View More</Link>
                   </Button>
                 </CardFooter>
               </Card>
@@ -148,5 +148,3 @@ export default function Home() {
     </div>
   );
 }
-
-    

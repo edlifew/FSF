@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import type { FC } from 'react';
 import { Facebook, Twitter, Linkedin, Instagram, Mail, Phone, MapPin } from 'lucide-react';
@@ -7,7 +8,7 @@ import { Separator } from '@/components/ui/separator';
 const quickLinks = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About Us' },
-  { href: '/projects', label: 'Initiatives' },
+  { href: '/initiatives', label: 'Initiatives' },
   { href: '/news', label: 'News & Events' },
   { href: '/donate', label: 'Make a Donation' },
   { href: '/volunteer', label: 'Volunteer' },
