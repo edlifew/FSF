@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Users, Target, Eye, Landmark, Heart } from 'lucide-react';
+import { Users, Target, Eye, Landmark, Heart, HandHeart } from 'lucide-react';
 import Link from 'next/link';
 
 const teamMembers = [
@@ -30,6 +30,7 @@ const teamMembers = [
 ];
 
 const values = [
+  { title: 'Faith', description: 'Guided by our faith, we serve with hope and dedication to uplift humanity.', icon: HandHeart },
   { title: 'Compassion', description: 'We approach every individual and community with empathy and understanding.', icon: Heart },
   { title: 'Integrity', description: 'We operate with transparency and accountability in all our endeavors.', icon: Landmark }, // Using Landmark as a proxy for integrity/strong foundation
   { title: 'Empowerment', description: 'We strive to empower individuals and communities to build self-sufficient futures.', icon: Users },
