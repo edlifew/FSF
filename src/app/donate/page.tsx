@@ -24,9 +24,12 @@ import { Heart, BookOpen, Users, ShieldCheck, DollarSign, Gift } from "lucide-re
 
 const donationSchema = z.object({
   amount: z.preprocess(
-    (val) => (val === "" || val === undefined || val === null || isNaN(Number(val)) ? undefined : Number(String(val).replace(/[^0-9.]/g, ""))),
-    z.number({ invalid_type_error: "Please enter a valid amount." }).min(1, { message: "Donation amount must be at least $1." }).optional().nullable()
-  ).transform(val => val ?? undefined), // Ensure undefined if null
+    (val) => (val === "" || val === undefined || val === null || isNaN(Number(String(val).replace(/[^0-9.]/g, ""))) ? undefined : Number(String(val).replace(/[^0-9.]/g, ""))),
+    z.number({ 
+      required_error: "Donation amount is required.",
+      invalid_type_error: "Please enter a valid numeric amount." 
+    }).min(1, { message: "Donation amount must be at least $1." })
+  ),
   frequency: z.enum(["one-time", "monthly"], {
     required_error: "Please select a donation frequency.",
   }),
@@ -322,3 +325,4 @@ export default function DonatePage() {
     </div>
   );
 }
+
