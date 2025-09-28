@@ -13,7 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 
 const navLinks = [
@@ -80,6 +80,10 @@ const Navbar: FC = () => {
                 </Button>
               </SheetTrigger>
               <SheetContent side="right" className="w-[280px] bg-primary text-primary-foreground p-6 flex flex-col">
+                 <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
+                 <SheetDescription className="sr-only">
+                    Main navigation links for the Frédéric Saba Foundation website.
+                 </SheetDescription>
                 <div className="flex justify-between items-center mb-6">
                    <Link href="/" className="flex items-center" onClick={() => setIsMobileMenuOpen(false)} aria-label="Frédéric Saba Foundation Home">
                      <FsfLogo className="h-8 w-auto text-primary-foreground" />
